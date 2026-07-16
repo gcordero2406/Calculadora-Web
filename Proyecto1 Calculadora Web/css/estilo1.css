@@ -1,0 +1,143 @@
+    
+:root { /*Se usa para crear variables para usar varias veces*/
+    --fondo: #000000;
+    --colorBoton: #1c1c1e;
+    --texto: #ffffff;
+    --bverdes-glow: #5be8cd; /* tono del resplandor al presionar */
+    --brojos: #ff8a80; /* color del ícono de borrar */
+}
+
+html, body {
+    height: 100%;
+    margin: 0; /*Para que no haya márgenes */
+    padding: 0; /*Para que no haya relleno */
+    background-color: var(--fondo);
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;  /*Para que se pueda usar la fuente disponible para el navegador en el que se utiliza*/
+}
+
+#form1 {
+    display: flex; /*Para que el formulario se comporte como un contenedor flexible*/
+    flex-direction: column; /*Para que los elementos se coloquen en vertical*/
+    align-items: center; /*Pone los elementos en el centro*/
+    min-height: 100vh; /*Para que el formulario ocupe al menos el 100% de la altura de la ventana del navegador*/
+}
+
+.titulo {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.titulo h1 {
+    color: var(--texto);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.cuerpo {
+    text-align: center;
+    margin: 20px;
+    padding: 24px;
+    border: none;
+    background-color: var(--fondo);
+}
+
+#lresultado,
+.cuerpo > span { /*Esto se utiliza para que si se cambia el nombre del label, no se vea afectado */
+    display: block; /*Se hace bloque para que se pueda modificar */
+    min-height: 64px; /*Para que aunque no haya texto, tenga un espacio */
+    width: 100%;
+    box-sizing: border-box; /*Para que el ancho y alto incluyan el padding y el border*/
+    text-align: right; /*Para que el texto se alinee a la derecha*/
+    padding: 20px 12px; /*Para que el texto no se pegue a los bordes*/
+    font-size: 48px; /*Para que el texto sea grande*/
+    font-weight: 300; /*Para que el texto sea más delgado*/
+    color: var(--texto);
+    word-break: break-all; /*Para que el texto se divida en varias líneas si es muy largo*/
+}
+
+table {
+    margin: 0 auto; /*Para que la tabla con los botones se centre*/
+    text-align: center; /*Para que el texto se centre*/
+    border-collapse: separate; /*Para que los botones de la tabla no se junten*/
+    border-spacing: 14px;
+}
+
+td {
+    padding: 0; /*Para que no haya relleno entre las celdas*/
+}
+
+
+input[type="submit"], /*Para darle estilo a los botones que se convertiran en un tipo submit*/
+button {
+    width: 68px; /*Para que los botones tengan el mismo tamaño*/
+    height: 68px;
+    border-radius: 50%; /*Para que sean circulares*/
+    border: none; /*Para que no tengan borde*/
+    background-color: var(--colorBoton); /*Para que tengan un color de fondo oscuro*/
+    color: var(--texto); /*Para que el texto sea blanco*/
+    font-size: 22px; /*Para que el texto sea grande*/
+    font-weight: 400; /*Para que el texto sea normal*/
+    cursor: pointer; /*Para que el cursor cambie al pasar por encima*/
+    outline: none;
+    transition: transform 0.08s ease, box-shadow 0.15s ease, background-color 0.15s ease;  /*Para que el botón tenga una transición al cambiar*/
+}
+
+td input:hover {
+    background-color: #2c2c2e; /*Para que el botón cambie de color al pasar por encima*/
+}
+
+/* Efecto resplandor al presionar y seleccionar un botón */
+td input:active, /*Para que el botón tenga un efecto al presionar*/
+td input:focus { /*Para que el botón mantenga el efecto al estar seleccionado*/
+    background-color: var(--colorBoton);
+    color: var(--bverdes-glow);
+    box-shadow: 0 0 12px 2px var(--bverdes-glow), 0 0 24px 6px #5be8cd72; /*Primer valor=Desplazamiento, segundo valor=Desplazamiento Vertical, tercer valor=Difuminado, cuarto valor=tamaño, quinto valor=color + transparencia (72)*/
+    transform: scale(0.96); /*Para que el botón se vea más pequeño al presionar y parezca un boton real que se hunde*/
+}
+
+#bigual {  /*Se cambia el color del botón "=" */
+    background-color: #26c9a8;
+    color: #04231d;
+    font-size: 26px;
+}
+
+#bigual:hover {
+    background-color: #2fe0bb;
+}
+
+#bigual:active,
+#bigual:focus {
+    box-shadow:
+        0 0 14px 3px var(--bverdes-glow), 0 0 28px 8px #5be8cd8c; /*resplandor en verde*/
+    transform: scale(0.96)
+}
+
+#blimpiar,
+#beliminar {
+    color: var(--brojos); /*Color rojo para estos botones*/
+}
+
+#blimpiar:active,
+#blimpiar:focus,
+#beliminar:active,
+#beliminar:focus {
+    box-shadow:
+        0 0 12px 2px var(--brojos), 0 0 24px 6px #ff8a8066; /*Color rojo para el resplandor*/
+    color: var(--brojos);
+    transform: scale(0.96)
+}
+
+#bsuma, #bresta, #bmultiplicacion, #bdivision {
+    font-size: 26px;
+}
+
+footer {
+    position: fixed; /*Para que el footer se mantenga fijo*/
+    bottom: 0; /*Para que el footer se quede en la parte inferior de la pantalla*/
+    width: 100%;
+    background-color: #0d0d0d;
+    color: #a9a9a9;
+    text-align: center;
+    padding: 16px 0; /*Para que el footer tenga un poco de espacio arriba y abajo*/
+    font-size: 12px;
+}
